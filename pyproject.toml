@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kantesti"
+dynamic = ["version"]
+description = "The official Python library for the Kantesti API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kantesti Ltd", email = "api@kantesti.net" }]
+requires-python = ">=3.9"
+dependencies = ["httpx>=0.26,<1", "typing-extensions>=4.7,<5"]
+keywords = ["kantesti", "blood test", "laboratory", "health", "fhir", "hl7", "api"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Healthcare Industry",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://www.kantesti.net/api/"
+Documentation = "https://www.kantesti.net/docs/en/"
+Repository = "https://github.com/emirhanai/kantesti-python"
+Changelog = "https://github.com/emirhanai/kantesti-python/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["build", "mypy", "pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff", "twine"]
+
+[tool.hatch.version]
+path = "src/kantesti/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kantesti"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
+
+[tool.mypy]
+strict = true
+packages = ["kantesti"]
+mypy_path = "src"
