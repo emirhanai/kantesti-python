@@ -138,16 +138,15 @@ starting a new one. To run other work in the meantime, use `AsyncKantesti`.
 
 ## Zero data retention
 
-A result normally stays available for about 24 hours. With `zero_retention=True` it is deleted from
-Kantesti's servers as soon as it was delivered to you. It cannot be fetched a second time.
+With `zero_retention=True` a result is deleted from Kantesti's servers as soon as it was delivered to
+you. It cannot be fetched a second time.
 
 ```python
 client = Kantesti(zero_retention=True)  # for all analyses
 client.blood_tests.analyze("blood_test.pdf", zero_retention=True)  # for one analysis
 ```
 
-The option covers Kantesti's own servers. See
-[Data handling and retention](https://www.kantesti.net/docs/en/authentication/#data-handling).
+See [Data handling and retention](https://www.kantesti.net/docs/en/authentication/#data-handling).
 
 ## Handling errors
 
